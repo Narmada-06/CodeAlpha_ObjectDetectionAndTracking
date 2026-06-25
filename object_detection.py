@@ -1,10 +1,10 @@
 from ultralytics import YOLO
 import cv2
 
-# Load YOLOv8 model
+# Load YOLO model
 model = YOLO("yolov8n.pt")
 
-# Open webcam
+# Webcam
 cap = cv2.VideoCapture(0)
 
 while True:
@@ -13,16 +13,17 @@ while True:
     if not ret:
         break
 
-    # Perform object detection
-    results = model(frame)
+    # Object Detection + Tracking
+    results = model.track(
+        frame,
+        persist=True,
+        tracker="bytetrack.yaml"
+    )
 
-    # Draw bounding boxes
     annotated_frame = results[0].plot()
 
-    # Show output
-    cv2.imshow("Object Detection", annotated_frame)
+    cv2.imshow("Object Detection and Tracking", annotated_frame)
 
-    # Press q to exit
     if cv2.waitKey(1) & 0xFF == ord('q'):
         break
 
