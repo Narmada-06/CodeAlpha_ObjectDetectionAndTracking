@@ -43,14 +43,6 @@ The application:
 4. Assigns tracking IDs to objects.
 5. Displays the processed video feed.
 
-## Requirements
-
-* ultralytics
-* opencv-python
-* torch
-* torchvision
-* lap
-
 ## Author
 
 Narmada Kandikattu
